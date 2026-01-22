@@ -1,0 +1,556 @@
+@import "tailwindcss";
+
+/* Custom color palette for SaaS dashboard */
+:root {
+    --bg-primary: #F9FAFB;
+    --bg-card: #FFFFFF;
+    --bg-sidebar: #FFFFFF;
+    --border-light: #E5E7EB;
+    --text-primary: #111827;
+    --text-secondary: #6B7280;
+    --text-muted: #9CA3AF;
+
+    /* Analytics gradients */
+    --gradient-blue-start: #1E90FF;
+    --gradient-blue-end: #4FACFE;
+    --gradient-black-start: #0F0F0F;
+    --gradient-black-end: #3A3A3A;
+
+    /* Chart colors */
+    --chart-purple: #A855F7;
+    --chart-blue: #3B82F6;
+    --chart-black: #111111;
+    --chart-grid: #E5E7EB;
+    --chart-gray: #E5E7EB;
+    --chart-red: #EF4444;
+
+    /* Device colors */
+    --linux-blue: #BFDBFE;
+    --mac-teal: #2DD4BF;
+    --ios-black: #111827;
+    --windows-blue: #3B82F6;
+    --android-blue: #3B82F6;
+    --other-gray: #E5E7EB;
+
+    /* Location colors */
+    --us-black: #111827;
+    --canada-blue: #3B82F6;
+    --mexico-green: #10B981;
+    --location-other: #9CA3AF;
+
+    /* Status colors */
+    --status-purple: #A855F7;
+    --status-green: #10B981;
+    --status-blue: #3B82F6;
+    --status-yellow: #F59E0B;
+    --status-gray: #9CA3AF;
+}
+
+/* Dark mode colors - lebih nyaman, tidak full hitam */
+.dark {
+    --bg-primary: #1A1D23;
+    --bg-card: #22262E;
+    --bg-sidebar: #22262E;
+    --border-light: #2D3748;
+    --text-primary: #F7FAFC;
+    --text-secondary: #A0AEC0;
+
+    /* Dark mode pastel colors */
+    --blue-pastel: #2C5282;
+    --purple-pastel: #553C9A;
+    --green-pastel: #276749;
+
+    /* Dark mode chart colors */
+    --chart-grid: #2D3748;
+}
+
+/* Body and base styles */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', 'Poppins', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Dashboard layout */
+.dashboard-layout {
+    background-color: var(--bg-primary);
+}
+
+/* Cards */
+.stat-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.chart-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+.chart-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Sidebar */
+sidebar-nav {
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-light);
+}
+
+.nav-item.active {
+    background-color: #2D3748;
+    color: var(--text-primary);
+}
+
+.dark .nav-item.active {
+    background-color: #374151;
+    color: var(--text-primary);
+}
+
+/* Top bar */
+.top-bar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.search-input {
+    border-radius: 50px;
+    background-color: #F3F4F6;
+}
+
+.dark .search-input {
+    background-color: #374151;
+    color: var(--text-primary);
+}
+
+.search-input:focus {
+    background-color: var(--bg-card);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Stat cards pastel backgrounds */
+.views-card {
+    background: var(--blue-pastel);
+}
+
+.visits-card {
+    background: var(--purple-pastel);
+}
+
+.new-users-card {
+    background: var(--green-pastel);
+}
+
+.active-users-card {
+    background: var(--blue-pastel);
+}
+
+/* Chart colors */
+.chart-line-primary {
+    stroke: var(--chart-black);
+    stroke-width: 3;
+}
+
+.chart-line-secondary {
+    stroke: var(--chart-blue);
+    stroke-width: 2;
+    stroke-dasharray: 5, 5;
+}
+
+.chart-grid-line {
+    stroke: var(--chart-grid);
+    stroke-width: 1;
+}
+
+/* Device bar colors */
+.bar-linux {
+    fill: var(--linux-blue);
+}
+
+.bar-mac {
+    fill: var(--mac-teal);
+}
+
+.bar-ios {
+    fill: var(--ios-black);
+}
+
+.bar-windows {
+    fill: var(--windows-blue);
+}
+
+.bar-android {
+    fill: var(--android-blue);
+}
+
+.bar-other {
+    fill: var(--other-gray);
+}
+
+/* Location colors */
+.location-us {
+    stroke: var(--us-black);
+}
+
+.location-canada {
+    stroke: var(--canada-blue);
+}
+
+.location-mexico {
+    stroke: var(--mexico-green);
+}
+
+.location-other-stroke {
+    stroke: var(--location-other);
+}
+
+/* Status badge colors */
+.status-in-progress {
+    background-color: var(--status-purple);
+    color: white;
+}
+
+.status-complete {
+    background-color: var(--status-green);
+    color: white;
+}
+
+.status-pending {
+    background-color: var(--status-blue);
+    color: white;
+}
+
+.status-approved {
+    background-color: var(--status-yellow);
+    color: white;
+}
+
+.status-rejected {
+    background-color: var(--status-gray);
+    color: white;
+}
+
+/* Rounded pill stat cards */
+.stat-card.pill {
+    border-radius: 50px;
+    padding: 1.5rem;
+}
+
+/* Analytics specific card styles */
+.analytics-card {
+    border-radius: 20px;
+}
+
+/* Pulse animation for location markers */
+@keyframes pulse-ring {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.8);
+        opacity: 0.2;
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+.pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.location-dot {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Location marker animation */
+.location-marker {
+    animation: marker-bounce 2s ease-in-out infinite;
+}
+
+@keyframes marker-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Override Tailwind classes to use CSS variables */
+.bg-white {
+    background-color: var(--bg-card) !important;
+}
+
+.dark .bg-white {
+    background-color: var(--bg-card) !important;
+}
+
+.dark\:bg-gray-800 {
+    background-color: var(--bg-card) !important;
+}
+
+.bg-gray-50 {
+    background-color: var(--bg-primary) !important;
+}
+
+.dark\:bg-gray-900 {
+    background-color: var(--bg-primary) !important;
+}
+
+/* Text colors */
+.text-gray-800 {
+    color: var(--text-primary) !important;
+}
+
+.dark\:text-white {
+    color: var(--text-primary) !important;
+}
+
+.text-gray-600 {
+    color: var(--text-secondary) !important;
+}
+
+.dark\:text-gray-400 {
+    color: var(--text-secondary) !important;
+}
+
+.text-gray-700 {
+    color: var(--text-primary) !important;
+}
+
+.dark\:text-gray-300 {
+    color: var(--text-primary) !important;
+}
+
+/* Border colors */
+.border-gray-200 {
+    border-color: var(--border-light) !important;
+}
+
+.dark\:border-gray-700 {
+    border-color: var(--border-light) !important;
+}
+
+.border-gray-300 {
+    border-color: var(--border-light) !important;
+}
+
+.dark\:border-gray-600 {
+    border-color: var(--border-light) !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: rgb(243 244 246);
+}
+
+.dark ::-webkit-scrollbar-track {
+    background-color: rgb(31 41 55);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgb(209 213 219);
+    border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background-color: rgb(75 85 99);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(156 163 175);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(107 114 128);
+}
+
+/* Interactive animations */
+.card-hover {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform: translateZ(0);
+}
+
+.card-hover:hover {
+    transform: translateY(-5px) translateZ(0);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.chart-hover {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    transform: translateZ(0);
+}
+
+.chart-hover:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transform: translateZ(0);
+}
+
+.button-pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+    }
+}
+
+.fade-in-element {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.progress-bar-animation {
+    width: 0;
+    animation: fillProgressBar 1.5s ease-in-out forwards;
+}
+
+@keyframes fillProgressBar {
+    to {
+        width: var(--progress-width);
+    }
+}
+
+/* Ripple effect */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    background-color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* SVG Chart fixes */
+svg {
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+    z-index: 1;
+}
+
+.bar-chart-container {
+    min-height: 200px;
+    position: relative;
+    z-index: 1;
+}
+
+.chart-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ensure proper stacking context */
+.chart-hover {
+    position: relative;
+    z-index: 10;
+    overflow: visible !important;
+}
+
+/* Specific fix for chart containers */
+.chart-section {
+    overflow: visible !important;
+    position: relative;
+    z-index: 20;
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* Specific fix for traffic by device and location charts to prevent overlap */
+.traffic-by-device-container {
+    position: relative;
+    z-index: 10;
+    overflow: visible !important;
+}
+
+.traffic-by-location-container {
+    position: relative;
+    z-index: 10;
+    overflow: visible !important;
+}
+
+/* Override AOS overflow if present */
+.aos-animate {
+    overflow: visible !important;
+}
+
+/* Status badge colors */
+.status-in-progress {
+    background-color: var(--status-purple);
+    color: white;
+}
+
+.status-complete {
+    background-color: var(--status-green);
+    color: white;
+}
+
+.status-pending {
+    background-color: var(--status-blue);
+    color: white;
+}
+
+.status-approved {
+    background-color: var(--status-yellow);
+    color: white;
+}
+
+.status-rejected {
+    background-color: var(--status-gray);
+    color: white;
+}
+
+/* Rounded pill stat cards */
+.stat-card.pill {
+    border-radius: 50px;
+    padding: 1.5rem;
+}
+
+/* Analytics specific card styles */
+.analytics-card {
+    border-radius: 20px;
+}
